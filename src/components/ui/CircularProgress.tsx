@@ -13,7 +13,7 @@ export function CircularProgress({
   value,
   size = 176,
   strokeWidth = 10,
-  color = '#6366F1',
+  color = '#F76C6C',
   children,
   className = '',
 }: CircularProgressProps) {
@@ -43,7 +43,7 @@ export function CircularProgress({
           cy={size / 2}
           r={radius}
           fill="none"
-          className="stroke-slate-200 dark:stroke-slate-800"
+          className="stroke-[#DCE8F0] dark:stroke-[#374785]"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -66,12 +66,12 @@ export function CircularProgress({
             cy={size / 2}
             r={innerRadius}
             fill="none"
-            stroke="#8B5CF6"
+            stroke="#F8E9A1"
             strokeWidth={3}
             strokeLinecap="round"
             strokeDasharray={innerCircumference}
             strokeDashoffset={innerOffset}
-            opacity={0.75}
+            opacity={0.9}
             style={{
               transition: 'stroke-dashoffset 600ms cubic-bezier(0.16, 1, 0.3, 1)',
             }}

@@ -20,7 +20,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100">
+    <div className="min-h-screen flex bg-[#F2F7FA] text-[#24305E] dark:bg-[#1A2347] dark:text-[#F4F7FB]">
       <Sidebar
         activeRoute={store.activeRoute}
         onSelectRoute={store.setActiveRoute}
@@ -119,22 +119,22 @@ export default function App() {
       {/* Transient toast notification */}
       {store.toast && (
         <div
-          className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 shadow-lg flex items-center gap-2.5 text-sm bg-white dark:bg-[#131C31] border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100"
+          className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 shadow-lg flex items-center gap-2.5 text-sm bg-white dark:bg-[#24305E] border-[#C9DCE9] dark:border-[#374785] text-[#24305E] dark:text-[#F4F7FB]"
           role="status"
           aria-live="polite"
         >
           {store.toast.tone === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#1E8A75] dark:text-[#F8E9A1] shrink-0" />
           ) : store.toast.tone === 'error' ? (
-            <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
+            <XCircle className="w-4 h-4 text-[#C84242] dark:text-[#F76C6C] shrink-0" />
           ) : (
-            <Info className="w-4 h-4 text-indigo-500 shrink-0" />
+            <Info className="w-4 h-4 text-[#374785] dark:text-[#A8D0E6] shrink-0" />
           )}
           <span className="flex-1">{store.toast.message}</span>
           <button
             type="button"
             onClick={store.dismissToast}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            className="p-1 text-[#374785] dark:text-[#A8D0E6] hover:opacity-75"
             aria-label="Dismiss notification"
           >
             <X className="w-3.5 h-3.5" />

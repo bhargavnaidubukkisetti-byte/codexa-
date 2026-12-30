@@ -53,25 +53,25 @@ export function Sidebar({
   };
 
   const navContent = (
-    <div className="flex flex-col h-full bg-white dark:bg-[#0D1426] border-r border-slate-200 dark:border-slate-800/80">
+    <div className="flex flex-col h-full bg-white dark:bg-[#1F2A54] border-r border-[#C9DCE9] dark:border-[#374785]">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-5 h-16 border-b border-slate-200 dark:border-slate-800/80 shrink-0">
+      <div className="flex items-center justify-between px-5 h-16 border-b border-[#C9DCE9] dark:border-[#374785] shrink-0">
         <button
           type="button"
           onClick={() => handleSelect('dashboard')}
-          className="flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md"
+          className="flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F76C6C] rounded-md"
         >
-          <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white shrink-0">
-            <Target className="w-4 h-4" />
+          <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#F76C6C] text-[#1A2347] shrink-0">
+            <Target className="w-4 h-4 stroke-[2.25]" />
           </span>
-          <span className="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
+          <span className="font-display font-bold text-base tracking-tight text-[#24305E] dark:text-[#F4F7FB] whitespace-nowrap shrink-0">
             Execution {selectedYear}
           </span>
         </button>
         <button
           type="button"
           onClick={onCloseMobile}
-          className="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="lg:hidden p-2 rounded-lg text-[#374785] dark:text-[#A8D0E6] hover:bg-[#EAF2F7] dark:hover:bg-[#374785]/60 transition-colors"
           aria-label="Close navigation menu"
         >
           <X className="w-5 h-5" />
@@ -91,8 +91,8 @@ export function Sidebar({
                 onClick={() => handleSelect(item.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-indigo-600/10 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                    ? 'bg-[#374785]/12 text-[#24305E] dark:bg-[#374785] dark:text-[#F8E9A1]'
+                    : 'text-[#374785] dark:text-[#B9CEE2] hover:text-[#24305E] dark:hover:text-white hover:bg-[#EAF2F7] dark:hover:bg-[#374785]/50'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -102,7 +102,7 @@ export function Sidebar({
           })}
         </div>
 
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-800/80 space-y-1">
+        <div className="pt-4 border-t border-[#C9DCE9] dark:border-[#374785] space-y-1">
           {SECONDARY_NAV.map((item) => {
             const Icon = item.icon;
             const isActive = activeRoute === item.id;
@@ -113,8 +113,8 @@ export function Sidebar({
                 onClick={() => handleSelect(item.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-indigo-600/10 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                    ? 'bg-[#374785]/12 text-[#24305E] dark:bg-[#374785] dark:text-[#F8E9A1]'
+                    : 'text-[#374785] dark:text-[#B9CEE2] hover:text-[#24305E] dark:hover:text-white hover:bg-[#EAF2F7] dark:hover:bg-[#374785]/50'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -126,22 +126,22 @@ export function Sidebar({
       </nav>
 
       {/* Quiet Footer Summary (Real computed data only) */}
-      <div className="px-5 py-4 border-t border-slate-200 dark:border-slate-800/80 shrink-0 space-y-2">
+      <div className="px-5 py-4 border-t border-[#C9DCE9] dark:border-[#374785] shrink-0 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-500 dark:text-slate-400">
+          <span className="text-[#374785] dark:text-[#A8D0E6]">
             {selectedYear} Active Score
           </span>
-          <span className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+          <span className="font-mono tabular-nums font-semibold text-[#24305E] dark:text-[#F8E9A1]">
             {ytdScore.toFixed(1)}%
           </span>
         </div>
-        <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div className="h-1.5 w-full rounded-full bg-[#DCE8F0] dark:bg-[#374785] overflow-hidden">
           <div
-            className="h-full rounded-full bg-indigo-500 transition-all duration-300"
+            className="h-full rounded-full bg-[#F76C6C] transition-all duration-300"
             style={{ width: `${Math.min(100, Math.max(0, ytdScore))}%` }}
           />
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-500 leading-snug">
+        <p className="text-xs text-[#4B5E8B] dark:text-[#98B4CE] leading-snug">
           {isDemoData ? 'Demo preview loaded · Local storage' : 'Saved locally in browser'}
         </p>
       </div>

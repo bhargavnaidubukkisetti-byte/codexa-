@@ -53,39 +53,37 @@ export function HelpPage() {
   return (
     <div className="max-w-4xl space-y-8">
       <section className="space-y-2">
-        <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="font-display text-2xl font-bold text-[#24305E] dark:text-white">
           How to Use &amp; Scoring Methodology
         </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+        <p className="text-sm text-[#374785] dark:text-[#C4D7E8] leading-relaxed max-w-2xl">
           This system mirrors the 2027 Year of Execution weighted scoring framework: Mind (20%), Body (20%), Career (50%), and AI (10%), with partial-week scaling, category caps, and honest future-date handling.
         </p>
       </section>
 
-      {/* Transparent Workbook Note */}
-      <section className="rounded-xl border border-indigo-500/25 bg-indigo-500/5 px-5 py-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+      <section className="rounded-xl border border-[#A8D0E6] dark:border-[#374785] bg-[#A8D0E6]/20 dark:bg-[#24305E] px-5 py-4 text-sm text-[#24305E] dark:text-[#E6EEF6] leading-relaxed">
         <strong>Note on Excel source file:</strong> The workbook file{' '}
         <span className="font-mono text-xs">2027 tracker - Tharun Speaks.xlsx</span>{' '}
         was not attached in this workspace environment. All category weights, habit names, weekly targets, capping rules, partial-week adjustments, and achievement grades match the specifications provided in your prompt. Grooming defaults to <em>Tracked Only</em> so Body scoring strictly preserves Fitness (3), Sleep (5), and Food (5) — you can set a weekly Grooming target (1–7 days) in Settings at any time.
       </section>
 
-      {/* Category Weights & Habit Targets */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800/80">
-          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#C9DCE9] dark:border-[#374785]">
+          <h3 className="font-display text-base font-semibold text-[#24305E] dark:text-white">
             Category Weights &amp; Targets
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse min-w-[600px]">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0E1628] text-xs text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-[#C9DCE9] dark:border-[#374785] bg-[#EAF2F7]/70 dark:bg-[#1F2A54] text-xs text-[#374785] dark:text-[#A8D0E6]">
                 <th className="py-2.5 px-5 text-left font-medium">Category</th>
                 <th className="py-2.5 px-4 text-left font-medium">Weight</th>
                 <th className="py-2.5 px-4 text-left font-medium">Cap Rule</th>
                 <th className="py-2.5 px-5 text-left font-medium">Habits &amp; Targets</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-[#E3EDF4] dark:divide-[#374785]/70">
               {CATEGORY_ORDER.map((catId) => {
                 const cat = CATEGORIES[catId];
                 const habits = HABITS_BY_CATEGORY[catId];
@@ -94,16 +92,16 @@ export function HelpPage() {
                     <td className={`py-4 px-5 font-semibold ${cat.accentTextClass}`}>
                       {cat.name}
                     </td>
-                    <td className="py-4 px-4 font-mono tabular-nums font-semibold text-slate-900 dark:text-white">
+                    <td className="py-4 px-4 font-mono tabular-nums font-semibold text-[#24305E] dark:text-white">
                       {cat.weightPercent}%
                     </td>
-                    <td className="py-4 px-4 text-xs text-slate-600 dark:text-slate-300">
+                    <td className="py-4 px-4 text-xs text-[#374785] dark:text-[#D1E3F0]">
                       {cat.cappedAt100 ? 'Capped at 100%' : 'Uncapped (extra credit)'}
                     </td>
                     <td className="py-4 px-5 space-y-1">
                       {habits.map((h) => (
-                        <div key={h.id} className="text-xs text-slate-700 dark:text-slate-300">
-                          <span className="font-medium text-slate-900 dark:text-slate-100">
+                        <div key={h.id} className="text-xs text-[#374785] dark:text-[#C4D7E8]">
+                          <span className="font-semibold text-[#24305E] dark:text-[#F4F7FB]">
                             {h.shortName}
                           </span>
                           {' — '}
@@ -123,46 +121,44 @@ export function HelpPage() {
         </div>
       </section>
 
-      {/* Scoring Formulas */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 space-y-4">
-        <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 space-y-4">
+        <h3 className="font-display text-base font-semibold text-[#24305E] dark:text-white">
           Key Scoring Formulas
         </h3>
-        <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div className="space-y-3 text-sm text-[#374785] dark:text-[#D1E3F0] leading-relaxed">
           <p>
-            <strong className="text-slate-900 dark:text-white">1. Weekly Blocks &amp; Partial Weeks:</strong>{' '}
+            <strong className="text-[#24305E] dark:text-white">1. Weekly Blocks &amp; Partial Weeks:</strong>{' '}
             Each month is divided into 7-day scoring blocks (Days 1–7, 8–14, 15–21, 22–28, and 29–end). For shorter final weeks (1, 2, or 3 days), targets scale proportionally:{' '}
-            <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">
+            <code className="px-1.5 py-0.5 rounded bg-[#EAF2F7] dark:bg-[#1D264D] font-mono text-xs text-[#24305E] dark:text-[#F8E9A1]">
               adjustedTarget = weeklyTarget × (daysInWeek / 7)
             </code>
             . Leap years (e.g., 2028) automatically include February 29.
           </p>
           <p>
-            <strong className="text-slate-900 dark:text-white">2. Category Scoring:</strong>{' '}
+            <strong className="text-[#24305E] dark:text-white">2. Category Scoring:</strong>{' '}
             Mind and AI are capped at <span className="font-mono tabular-nums">100%</span>. Body and Career allow extra-achievement scoring above 100% (for example, completing 5 Fitness workouts against a 3-day target earns <span className="font-mono tabular-nums">166.7%</span> for Fitness).
           </p>
           <p>
-            <strong className="text-slate-900 dark:text-white">3. Monthly Overall Score:</strong>{' '}
-            <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">
+            <strong className="text-[#24305E] dark:text-white">3. Monthly Overall Score:</strong>{' '}
+            <code className="px-1.5 py-0.5 rounded bg-[#EAF2F7] dark:bg-[#1D264D] font-mono text-xs text-[#24305E] dark:text-[#F8E9A1]">
               (Mind × 0.20) + (Body × 0.20) + (Career × 0.50) + (AI × 0.10)
             </code>
             . Untouched future weeks are never counted as missed habits.
           </p>
           <p>
-            <strong className="text-slate-900 dark:text-white">4. Yearly Score:</strong>{' '}
+            <strong className="text-[#24305E] dark:text-white">4. Yearly Score:</strong>{' '}
             Both the <em>12-Month Workbook Average</em> (average of all 12 monthly scores) and the <em>Active Score</em> (average across started/logged months) are shown so your mid-year trajectory stays crystal clear.
           </p>
         </div>
       </section>
 
-      {/* Achievement Grades */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800/80">
-          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#C9DCE9] dark:border-[#374785]">
+          <h3 className="font-display text-base font-semibold text-[#24305E] dark:text-white">
             Achievement Grading Thresholds
           </h3>
         </div>
-        <div className="divide-y divide-slate-100 dark:divide-slate-800/70">
+        <div className="divide-y divide-[#E3EDF4] dark:divide-[#374785]/70">
           {GRADE_GUIDE.map((item) => (
             <div
               key={item.grade}
@@ -171,10 +167,10 @@ export function HelpPage() {
               <div className="w-44 shrink-0">
                 <GradeBadge grade={item.grade} />
               </div>
-              <div className="w-36 shrink-0 font-mono tabular-nums text-xs font-medium text-slate-700 dark:text-slate-300">
+              <div className="w-36 shrink-0 font-mono tabular-nums text-xs font-medium text-[#24305E] dark:text-[#F4F7FB]">
                 {item.rule}
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 flex-1">
+              <p className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6] flex-1">
                 {item.description}
               </p>
             </div>

@@ -36,10 +36,10 @@ export function YearlyOverviewPage({
   onInspectMonth,
 }: YearlyOverviewPageProps) {
   const isDark = theme === 'dark';
-  const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
-  const tickColor = isDark ? '#94A3B8' : '#475569';
-  const tooltipBg = isDark ? '#0F172A' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#334155' : '#E2E8F0';
+  const gridColor = isDark ? 'rgba(168,208,230,0.14)' : 'rgba(55,71,133,0.12)';
+  const tickColor = isDark ? '#A8D0E6' : '#374785';
+  const tooltipBg = isDark ? '#1A2347' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#374785' : '#C9DCE9';
 
   const monthlyData = useMemo(
     () =>
@@ -73,7 +73,7 @@ export function YearlyOverviewPage({
   return (
     <div className="space-y-8">
       {/* Year in Review Hero */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 sm:p-8">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 sm:p-8">
         <div className="flex flex-col lg:flex-row lg:items-center gap-8">
           <CircularProgress
             value={yearPerformance.ytdActiveAverageScore}
@@ -81,10 +81,10 @@ export function YearlyOverviewPage({
             strokeWidth={12}
             color={ringColor}
           >
-            <span className="font-mono tabular-nums text-4xl font-bold text-slate-900 dark:text-white leading-none">
+            <span className="font-mono tabular-nums text-4xl font-bold text-[#24305E] dark:text-white leading-none">
               {yearPerformance.ytdActiveAverageScore.toFixed(1)}%
             </span>
-            <span className="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span className="mt-1.5 text-xs font-medium text-[#374785] dark:text-[#A8D0E6]">
               {yearPerformance.year} Active Avg
             </span>
           </CircularProgress>
@@ -92,14 +92,14 @@ export function YearlyOverviewPage({
           <div className="flex-1 min-w-0 space-y-5">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#24305E] dark:text-white">
                   {yearPerformance.year} Year in Review
                 </h2>
                 <GradeBadge grade={yearPerformance.overallGrade} fullText />
               </div>
-              <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              <p className="text-sm text-[#374785] dark:text-[#C4D7E8] max-w-2xl leading-relaxed">
                 Workbook 12-month average score is{' '}
-                <strong className="font-mono tabular-nums text-slate-900 dark:text-white">
+                <strong className="font-mono tabular-nums text-[#24305E] dark:text-[#F8E9A1]">
                   {yearPerformance.twelveMonthAverageScore.toFixed(1)}%
                 </strong>{' '}
                 (<GradeBadge grade={yearPerformance.twelveMonthGrade} subtle />
@@ -107,44 +107,44 @@ export function YearlyOverviewPage({
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 border-t border-slate-200 dark:border-slate-800/80">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-[#E3EDF4] dark:border-[#374785]">
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5" />
+                <p className="text-xs text-[#374785] dark:text-[#A8D0E6] flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#F76C6C]" />
                   Best Month
                 </p>
-                <p className="mt-1 font-display font-semibold text-base text-slate-900 dark:text-white">
+                <p className="mt-1 font-display font-semibold text-base text-[#24305E] dark:text-white">
                   {yearPerformance.bestMonth
                     ? `${yearPerformance.bestMonth.monthShort} (${yearPerformance.bestMonth.overallScorePercent.toFixed(1)}%)`
                     : '—'}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5" />
+                <p className="text-xs text-[#374785] dark:text-[#A8D0E6] flex items-center gap-1.5">
+                  <Award className="w-3.5 h-3.5 text-[#F8E9A1]" />
                   Top Category
                 </p>
-                <p className="mt-1 font-display font-semibold text-base text-slate-900 dark:text-white">
+                <p className="mt-1 font-display font-semibold text-base text-[#24305E] dark:text-white">
                   {yearPerformance.bestCategory
                     ? `${CATEGORIES[yearPerformance.bestCategory.categoryId].name} (${yearPerformance.bestCategory.scorePercent.toFixed(1)}%)`
                     : '—'}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <TrendingUp className="w-3.5 h-3.5" />
+                <p className="text-xs text-[#374785] dark:text-[#A8D0E6] flex items-center gap-1.5">
+                  <TrendingUp className="w-3.5 h-3.5 text-[#5A9FC2] dark:text-[#A8D0E6]" />
                   Consistency
                 </p>
-                <p className="mt-1 font-mono tabular-nums font-semibold text-base text-slate-900 dark:text-white">
+                <p className="mt-1 font-mono tabular-nums font-semibold text-base text-[#24305E] dark:text-white">
                   {yearPerformance.overallConsistencyPercent.toFixed(1)}%
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5" />
+                <p className="text-xs text-[#374785] dark:text-[#A8D0E6] flex items-center gap-1.5">
+                  <Flame className="w-3.5 h-3.5 text-[#F76C6C]" />
                   Total Habits
                 </p>
-                <p className="mt-1 font-mono tabular-nums font-semibold text-base text-slate-900 dark:text-white">
+                <p className="mt-1 font-mono tabular-nums font-semibold text-base text-[#24305E] dark:text-white">
                   {yearPerformance.totalCompletedEntries}
                 </p>
               </div>
@@ -162,26 +162,26 @@ export function YearlyOverviewPage({
           return (
             <div
               key={catId}
-              className="rounded-xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-5 space-y-3"
+              className="rounded-xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-5 space-y-3"
             >
               <div className="flex items-center justify-between text-xs">
                 <span className={`font-semibold ${cat.accentTextClass}`}>
                   {cat.name} · {cat.weightPercent}%
                 </span>
-                <span className="text-slate-400 dark:text-slate-500">
+                <span className="text-[#4B5E8B] dark:text-[#A8D0E6]">
                   {cat.cappedAt100 ? 'Cap 100%' : 'Uncapped'}
                 </span>
               </div>
-              <p className="font-mono tabular-nums text-3xl font-bold text-slate-900 dark:text-white">
+              <p className="font-mono tabular-nums text-3xl font-bold text-[#24305E] dark:text-white">
                 {activeAvg.toFixed(1)}%
               </p>
-              <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div className="h-2 rounded-full bg-[#E3EDF4] dark:bg-[#1A2347] overflow-hidden">
                 <div
                   className={`h-full rounded-full ${cat.barBgClass} transition-all duration-500`}
                   style={{ width: `${Math.min(100, Math.max(0, activeAvg))}%` }}
                 />
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+              <p className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6] font-mono tabular-nums">
                 12-mo avg: {twelveAvg.toFixed(1)}%
                 {catId === CategoryId.AI
                   ? ` · ${yearPerformance.aiMonthsAchieved}/12 mo`
@@ -192,14 +192,14 @@ export function YearlyOverviewPage({
         })}
       </section>
 
-      {/* Charts: 12-Month Comparison + Radar Balance */}
+      {/* Charts */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div className="xl:col-span-8 rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 space-y-4">
+        <div className="xl:col-span-8 rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+            <h3 className="font-display text-base font-semibold text-[#24305E] dark:text-white">
               Monthly Score Comparison (Jan–Dec {yearPerformance.year})
             </h3>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6]">
               Colored by achievement grade
             </span>
           </div>
@@ -228,11 +228,12 @@ export function YearlyOverviewPage({
                     borderColor: tooltipBorder,
                     borderRadius: '0.75rem',
                     fontSize: '12px',
+                    color: isDark ? '#F4F7FB' : '#24305E',
                   }}
                   formatter={(value: unknown) => [`${Number(value).toFixed(1)}%`, 'Monthly Score']}
                 />
-                <ReferenceLine y={100} stroke="#10B981" strokeDasharray="4 4" strokeOpacity={0.65} />
-                <ReferenceLine y={150} stroke="#8B5CF6" strokeDasharray="3 3" strokeOpacity={0.5} />
+                <ReferenceLine y={100} stroke="#A8D0E6" strokeDasharray="4 4" strokeOpacity={0.8} />
+                <ReferenceLine y={150} stroke="#F8E9A1" strokeDasharray="3 3" strokeOpacity={0.7} />
                 <Bar dataKey="Score" radius={[5, 5, 0, 0]}>
                   {monthlyData.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
@@ -243,12 +244,12 @@ export function YearlyOverviewPage({
           </div>
         </div>
 
-        <div className="xl:col-span-4 rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 space-y-4">
+        <div className="xl:col-span-4 rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 space-y-4">
           <div className="space-y-0.5">
-            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+            <h3 className="font-display text-base font-semibold text-[#24305E] dark:text-white">
               Life Balance Radar
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6]">
               Active average across the four pillars
             </p>
           </div>
@@ -263,9 +264,9 @@ export function YearlyOverviewPage({
                 <Radar
                   name="Score"
                   dataKey="activeScore"
-                  stroke="#6366F1"
-                  fill="#6366F1"
-                  fillOpacity={0.35}
+                  stroke="#F76C6C"
+                  fill="#F76C6C"
+                  fillOpacity={0.32}
                 />
                 <Tooltip
                   contentStyle={{
@@ -273,6 +274,7 @@ export function YearlyOverviewPage({
                     borderColor: tooltipBorder,
                     borderRadius: '0.75rem',
                     fontSize: '12px',
+                    color: isDark ? '#F4F7FB' : '#24305E',
                   }}
                   formatter={(value: unknown) => [`${Number(value).toFixed(1)}%`, 'Active Avg']}
                 />
@@ -283,20 +285,20 @@ export function YearlyOverviewPage({
       </section>
 
       {/* Complete 12-Month Matrix Table */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#C9DCE9] dark:border-[#374785] flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-base font-semibold text-[#24305E] dark:text-white">
             All 12 Monthly Scorecards
           </h3>
-          <span className="text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+          <span className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6] inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#D6B948] dark:text-[#F8E9A1]" />
             Click any month to open Monthly Analytics
           </span>
         </div>
         <div className="overflow-x-auto tracker-scroll">
           <table className="w-full text-sm border-collapse min-w-[760px]">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0E1628] text-xs text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-[#C9DCE9] dark:border-[#374785] bg-[#EAF2F7]/70 dark:bg-[#1F2A54] text-xs text-[#374785] dark:text-[#A8D0E6]">
                 <th className="py-3 px-4 text-left font-medium">Month</th>
                 <th className="py-3 px-4 text-right font-medium">Mind (20%)</th>
                 <th className="py-3 px-4 text-right font-medium">Body (20%)</th>
@@ -307,35 +309,35 @@ export function YearlyOverviewPage({
                 <th className="py-3 px-4 text-right font-medium">Grade</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-[#E3EDF4] dark:divide-[#374785]/70">
               {yearPerformance.months.map((m) => (
                 <tr
                   key={m.month}
                   onClick={() => onInspectMonth(m.month)}
-                  className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                  className="cursor-pointer hover:bg-[#EAF2F7]/60 dark:hover:bg-[#374785]/40 transition-colors"
                 >
-                  <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
+                  <td className="py-3 px-4 font-medium text-[#24305E] dark:text-[#F4F7FB]">
                     {m.monthName}
-                    <span className="ml-1.5 text-[11px] font-mono text-slate-400">
+                    <span className="ml-1.5 text-[11px] font-mono text-[#4B5E8B] dark:text-[#A8D0E6]">
                       {m.daysInMonth}d
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#374785] dark:text-[#D1E3F0]">
                     {m.categories[CategoryId.MIND].scorePercent.toFixed(1)}%
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#374785] dark:text-[#D1E3F0]">
                     {m.categories[CategoryId.BODY].scorePercent.toFixed(1)}%
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#374785] dark:text-[#D1E3F0]">
                     {m.categories[CategoryId.CAREER].scorePercent.toFixed(1)}%
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#374785] dark:text-[#D1E3F0]">
                     {m.aiAchieved ? '100.0%' : '0.0%'}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-[#4B5E8B] dark:text-[#A8D0E6]">
                     {m.totalCompleted}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-[#24305E] dark:text-white">
                     {m.overallScorePercent.toFixed(1)}%
                   </td>
                   <td className="py-3 px-4 text-right">
@@ -347,26 +349,26 @@ export function YearlyOverviewPage({
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-[#0E1628] font-semibold">
-                <td className="py-3 px-4 text-slate-900 dark:text-white">
+              <tr className="border-t-2 border-[#A8D0E6] dark:border-[#586A99] bg-[#EAF2F7] dark:bg-[#1F2A54] font-semibold">
+                <td className="py-3 px-4 text-[#24305E] dark:text-white">
                   12-Month Average
                 </td>
-                <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-white">
+                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#24305E] dark:text-white">
                   {yearPerformance.categoryTwelveMonthAverages[CategoryId.MIND].toFixed(1)}%
                 </td>
-                <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-white">
+                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#24305E] dark:text-white">
                   {yearPerformance.categoryTwelveMonthAverages[CategoryId.BODY].toFixed(1)}%
                 </td>
-                <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-white">
+                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#24305E] dark:text-white">
                   {yearPerformance.categoryTwelveMonthAverages[CategoryId.CAREER].toFixed(1)}%
                 </td>
-                <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-white">
+                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#24305E] dark:text-white">
                   {yearPerformance.categoryTwelveMonthAverages[CategoryId.AI].toFixed(1)}%
                 </td>
-                <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-white">
+                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#24305E] dark:text-white">
                   {yearPerformance.totalCompletedEntries}
                 </td>
-                <td className="py-3 px-4 text-right font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
+                <td className="py-3 px-4 text-right font-mono tabular-nums text-[#C84242] dark:text-[#F8E9A1]">
                   {yearPerformance.twelveMonthAverageScore.toFixed(1)}%
                 </td>
                 <td className="py-3 px-4 text-right">

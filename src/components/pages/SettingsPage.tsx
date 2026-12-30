@@ -67,33 +67,33 @@ export function SettingsPage({
   return (
     <div className="max-w-3xl space-y-6">
       {/* Appearance & Personalization */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 space-y-5">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 space-y-5">
         <div>
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="font-display text-lg font-semibold text-[#24305E] dark:text-white">
             Appearance &amp; Personalization
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-sm text-[#374785] dark:text-[#A8D0E6] mt-0.5">
             Choose your workspace theme and personalize your dashboard greeting.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 border-t border-slate-100 dark:border-slate-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 border-t border-[#E3EDF4] dark:border-[#374785]">
           <div>
-            <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+            <p className="text-sm font-medium text-[#24305E] dark:text-[#F4F7FB]">
               Color Theme
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Dark navy is the default; switch to crisp light mode anytime.
+            <p className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6]">
+              Deep navy (#24305E) is the default; switch to airy sky light mode anytime.
             </p>
           </div>
-          <div className="inline-flex items-center p-1 rounded-lg bg-slate-100 dark:bg-[#0D1426] border border-slate-200 dark:border-slate-700/80 shrink-0">
+          <div className="inline-flex items-center p-1 rounded-lg bg-[#EAF2F7] dark:bg-[#1D264D] border border-[#C9DCE9] dark:border-[#374785] shrink-0">
             <button
               type="button"
               onClick={() => onUpdateSettings({ theme: 'dark' })}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                 settings.theme === 'dark'
-                  ? 'bg-slate-800 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  ? 'bg-[#374785] text-[#F8E9A1] shadow-sm'
+                  : 'text-[#374785] dark:text-[#A8D0E6] hover:text-[#24305E] dark:hover:text-white'
               }`}
             >
               <Moon className="w-3.5 h-3.5" />
@@ -104,8 +104,8 @@ export function SettingsPage({
               onClick={() => onUpdateSettings({ theme: 'light' })}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                 settings.theme === 'light'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  ? 'bg-white text-[#24305E] shadow-sm'
+                  : 'text-[#374785] dark:text-[#A8D0E6] hover:text-[#24305E] dark:hover:text-white'
               }`}
             >
               <Sun className="w-3.5 h-3.5" />
@@ -114,10 +114,10 @@ export function SettingsPage({
           </div>
         </div>
 
-        <div className="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+        <div className="space-y-1.5 pt-3 border-t border-[#E3EDF4] dark:border-[#374785]">
           <label
             htmlFor="settings-name"
-            className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+            className="block text-sm font-medium text-[#24305E] dark:text-[#F4F7FB]"
           >
             Display Name (optional)
           </label>
@@ -128,28 +128,28 @@ export function SettingsPage({
             value={settings.userName}
             onChange={(e) => onUpdateSettings({ userName: e.target.value })}
             placeholder="Used in the daily greeting on the dashboard"
-            className="w-full max-w-sm h-10 px-3.5 rounded-lg text-sm bg-slate-50 dark:bg-[#0D1426] border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full max-w-sm h-10 px-3.5 rounded-lg text-sm bg-[#F2F7FA] dark:bg-[#1D264D] border border-[#C9DCE9] dark:border-[#374785] text-[#24305E] dark:text-[#F4F7FB] placeholder:text-[#6B7FA8] focus:outline-none focus:ring-2 focus:ring-[#F76C6C]"
           />
         </div>
       </section>
 
       {/* Scoring & Habit Configuration */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 space-y-5">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 space-y-5">
         <div>
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="font-display text-lg font-semibold text-[#24305E] dark:text-white">
             Habit &amp; Scoring Preferences
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-sm text-[#374785] dark:text-[#A8D0E6] mt-0.5">
             Fine-tune optional habit settings while keeping the core 20/20/50/10 weighting intact.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 border-t border-slate-100 dark:border-slate-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 border-t border-[#E3EDF4] dark:border-[#374785]">
           <div className="max-w-md">
-            <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+            <p className="text-sm font-medium text-[#24305E] dark:text-[#F4F7FB]">
               Grooming Weekly Target (Body)
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+            <p className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6] mt-0.5 leading-relaxed">
               Defaults to Tracked Only so Body scoring preserves the explicit Fitness (3), Sleep (5), and Food (5) targets. Choose 1–7 days/week if you want Grooming included in the Body score average.
             </p>
           </div>
@@ -159,7 +159,7 @@ export function SettingsPage({
               onUpdateSettings({ groomingWeeklyTarget: Number(e.target.value) })
             }
             aria-label="Grooming weekly target"
-            className="h-9 px-3 rounded-lg text-xs font-medium bg-slate-50 dark:bg-[#0D1426] border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shrink-0"
+            className="h-9 px-3 rounded-lg text-xs font-medium bg-[#F2F7FA] dark:bg-[#1D264D] border border-[#C9DCE9] dark:border-[#374785] text-[#24305E] dark:text-[#F4F7FB] focus:outline-none focus:ring-2 focus:ring-[#F76C6C] cursor-pointer shrink-0"
           >
             <option value={0}>Tracked only (default)</option>
             {[1, 2, 3, 4, 5, 6, 7].map((d) => (
@@ -170,10 +170,10 @@ export function SettingsPage({
           </select>
         </div>
 
-        <div className="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+        <div className="space-y-1.5 pt-3 border-t border-[#E3EDF4] dark:border-[#374785]">
           <label
             htmlFor="settings-matiks-url"
-            className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+            className="block text-sm font-medium text-[#24305E] dark:text-[#F4F7FB]"
           >
             Attention — Matiks Link
           </label>
@@ -183,21 +183,21 @@ export function SettingsPage({
             value={settings.matiksUrl}
             onChange={(e) => onUpdateSettings({ matiksUrl: e.target.value })}
             placeholder="https://matiks.in"
-            className="w-full max-w-md h-10 px-3.5 rounded-lg text-sm bg-slate-50 dark:bg-[#0D1426] border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full max-w-md h-10 px-3.5 rounded-lg text-sm bg-[#F2F7FA] dark:bg-[#1D264D] border border-[#C9DCE9] dark:border-[#374785] text-[#24305E] dark:text-[#F4F7FB] placeholder:text-[#6B7FA8] focus:outline-none focus:ring-2 focus:ring-[#F76C6C]"
           />
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6]">
             Quick launch link shown beside “Attention - Matiks” in the Daily Tracker.
           </p>
         </div>
       </section>
 
       {/* Data Backup, Export & Import */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 space-y-5">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 space-y-5">
         <div>
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="font-display text-lg font-semibold text-[#24305E] dark:text-white">
             Data Backup &amp; Export
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-sm text-[#374785] dark:text-[#A8D0E6] mt-0.5">
             Download full JSON backups, export {selectedYear} entries to CSV for Excel, or restore from a saved file.
           </p>
         </div>
@@ -209,7 +209,7 @@ export function SettingsPage({
               exportStateAsJSON(state, selectedYear);
               onToast('JSON backup downloaded.', 'success');
             }}
-            className="h-10 px-4 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-2 transition-colors"
+            className="h-10 px-4 rounded-lg text-xs font-semibold border border-[#C9DCE9] dark:border-[#374785] text-[#24305E] dark:text-[#F4F7FB] hover:bg-[#EAF2F7] dark:hover:bg-[#374785]/60 inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Download className="w-4 h-4" />
             <span>Export JSON</span>
@@ -218,7 +218,7 @@ export function SettingsPage({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="h-10 px-4 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-2 transition-colors"
+            className="h-10 px-4 rounded-lg text-xs font-semibold border border-[#C9DCE9] dark:border-[#374785] text-[#24305E] dark:text-[#F4F7FB] hover:bg-[#EAF2F7] dark:hover:bg-[#374785]/60 inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Upload className="w-4 h-4" />
             <span>Import JSON</span>
@@ -230,7 +230,7 @@ export function SettingsPage({
               exportYearAsCSV(state, selectedYear);
               onToast(`${selectedYear} CSV exported.`, 'success');
             }}
-            className="h-10 px-4 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-2 transition-colors"
+            className="h-10 px-4 rounded-lg text-xs font-semibold border border-[#C9DCE9] dark:border-[#374785] text-[#24305E] dark:text-[#F4F7FB] hover:bg-[#EAF2F7] dark:hover:bg-[#374785]/60 inline-flex items-center justify-center gap-2 transition-colors"
           >
             <FileSpreadsheet className="w-4 h-4" />
             <span>Export {selectedYear} CSV</span>
@@ -245,7 +245,7 @@ export function SettingsPage({
           onChange={handleImportFile}
         />
 
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#E3EDF4] dark:border-[#374785] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => {
@@ -255,7 +255,7 @@ export function SettingsPage({
                 onLoadDemo();
               }
             }}
-            className="h-9 px-4 rounded-lg text-xs font-medium border border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 inline-flex items-center justify-center gap-2 transition-colors"
+            className="h-9 px-4 rounded-lg text-xs font-semibold border border-[#D6B948] dark:border-[#F8E9A1]/60 text-[#735B09] dark:text-[#F8E9A1] hover:bg-[#F8E9A1]/30 dark:hover:bg-[#F8E9A1]/15 inline-flex items-center justify-center gap-2 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Load 2027 Demo Preview</span>
@@ -264,7 +264,7 @@ export function SettingsPage({
           <button
             type="button"
             onClick={() => setConfirmResetOpen(true)}
-            className="h-9 px-4 rounded-lg text-xs font-semibold bg-rose-600/10 text-rose-700 dark:text-rose-300 hover:bg-rose-600 hover:text-white inline-flex items-center justify-center gap-2 transition-colors"
+            className="h-9 px-4 rounded-lg text-xs font-semibold bg-[#F76C6C]/15 text-[#B93838] dark:text-[#F76C6C] hover:bg-[#F76C6C] hover:text-[#1A2347] inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Reset All Data</span>
@@ -273,36 +273,36 @@ export function SettingsPage({
       </section>
 
       {/* Storage & Application Information */}
-      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800/90 p-6 space-y-4">
+      <section className="rounded-2xl bg-white dark:bg-[#24305E] border border-[#C9DCE9] dark:border-[#374785] p-6 space-y-4">
         <div className="flex items-center gap-2.5">
-          <Database className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+          <Database className="w-4 h-4 text-[#F76C6C] dark:text-[#A8D0E6]" />
+          <h2 className="font-display text-lg font-semibold text-[#24305E] dark:text-white">
             Storage &amp; Application Info
           </h2>
         </div>
 
-        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs pt-2 border-t border-slate-100 dark:border-slate-800/80">
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs pt-2 border-t border-[#E3EDF4] dark:border-[#374785]">
           <div>
-            <dt className="text-slate-500 dark:text-slate-400">Active Storage</dt>
-            <dd className="mt-1 font-medium text-slate-900 dark:text-slate-100">
+            <dt className="text-[#4B5E8B] dark:text-[#A8D0E6]">Active Storage</dt>
+            <dd className="mt-1 font-medium text-[#24305E] dark:text-white">
               Browser Local Storage
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500 dark:text-slate-400">Cloud Sync</dt>
-            <dd className="mt-1 font-medium text-slate-900 dark:text-slate-100">
+            <dt className="text-[#4B5E8B] dark:text-[#A8D0E6]">Cloud Sync</dt>
+            <dd className="mt-1 font-medium text-[#24305E] dark:text-white">
               Not connected (local only)
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500 dark:text-slate-400">Records Stored</dt>
-            <dd className="mt-1 font-mono tabular-nums font-medium text-slate-900 dark:text-slate-100">
+            <dt className="text-[#4B5E8B] dark:text-[#A8D0E6]">Records Stored</dt>
+            <dd className="mt-1 font-mono tabular-nums font-medium text-[#24305E] dark:text-white">
               {entryDaysCount} days · {noteDaysCount} notes · {aiMonthsCount} AI mo
             </dd>
           </div>
         </dl>
 
-        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-2">
+        <p className="text-xs text-[#4B5E8B] dark:text-[#A8D0E6] leading-relaxed pt-2">
           All persistence is routed through a decoupled storage adapter so Firebase Firestore and Authentication can be connected later without changing scoring or UI logic. Export a JSON backup periodically if you clear browser data.
         </p>
       </section>
